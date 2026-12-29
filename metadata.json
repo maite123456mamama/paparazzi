@@ -1,0 +1,6 @@
+{
+  "name": "Paparazzi — Hollywood 1969",
+  "description": "Juego multijugador online en tiempo real donde paparazzis y celebridades se enfrentan en las calles de Hollywood de 1969 con roles secretos, alertas en vivo y capturas discretas.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

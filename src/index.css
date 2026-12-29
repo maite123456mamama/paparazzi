@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-espresso: #120E0B;
+  --color-mahogany: #1B1410;
+  --color-walnut: #261D17;
+  --color-marquee: #E6A532;
+  --color-marquee-bright: #F4BE57;
+  --color-sunset: #D95B38;
+  --color-cream: #F5EFE2;
+  --color-parchment: #EBE2CE;
+  --color-sand: #CBBDA4;
+  --color-sage: #5E9C76;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #120E0B;
+    color: #F5EFE2;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-film {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle 35mm warm film grain */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(245, 239, 226, 0.7) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Sprocket strip accents (subtle, non-intrusive) */
+.film-sprockets {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(245, 239, 226, 0.16) 0px,
+    rgba(245, 239, 226, 0.16) 10px,
+    transparent 10px,
+    transparent 24px
+  );
+  height: 5px;
+}
+
+/* Camera flash screen pulse */
+@keyframes shutterFlash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-shutter-flash {
+  animation: shutterFlash 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes cardRise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-rise {
+  animation: cardRise 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-shutter-flash,
+  .animate-card-rise,
+  .animate-toast-in {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Polaroid card surface */
+.polaroid-paper {
+  background: #F5EFE2;
+  color: #1A1410;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(230, 165, 50, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(230, 165, 50, 0.45);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
